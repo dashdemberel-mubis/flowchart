@@ -1,0 +1,18 @@
+<!DOCTYPE FCC>
+<algorithm>
+  <branch>
+    <io vars="n"/>
+    <assign dest="s" src="0"/>
+    <for var="i" to="1" from="n" alham="1">
+      <branch>
+        <if cond="i % 2 = 0">
+          <branch/>
+          <branch>
+            <assign dest="s" src="s + i"/>
+          </branch>
+        </if>
+      </branch>
+    </for>
+    <ou vars="s"/>
+  </branch>
+</algorithm>
