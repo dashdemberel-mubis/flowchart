@@ -23,7 +23,7 @@ namespace AfceSharp
         private Label zoomLabel;
         private RadioButton arrowTool;
         private ToolStripMenuItem miNew, miOpen, miSave, miSaveAs, miExport, miExportSvg, miPrint,
-            miUndo, miRedo, miCut, miCopy, miPaste, miDelete, miTools, miCode, miRun;
+            miUndo, miRedo, miCut, miCopy, miPaste, miDelete, miTools, miCode, miRun, miExit;
         private ToolStripButton tbNew, tbOpen, tbSave, tbUndo, tbRedo, tbCut, tbCopy, tbPaste;
         private string fileName = "";
 
@@ -211,12 +211,14 @@ namespace AfceSharp
             miCode = Item("Код", Keys.F3, () => codePanel.Visible = codeSplitter.Visible = miCode.Checked = !codePanel.Visible, "source-code.png");
             miRun = Item("Ажиллуулах", Keys.F5, RunProgram);
             miRun.Image = RunIcon();
+            miExit = Item("Гарах", Keys.Alt | Keys.X, Close);
+            miExit.Image = ExitIcon();
             miTools.Checked = miCode.Checked = true;
 
             var file = new ToolStripMenuItem("Файл");
             file.DropDownItems.AddRange(new ToolStripItem[] { miNew, miOpen, new ToolStripSeparator(), miSave, miSaveAs,
                 new ToolStripSeparator(), miExport, miExportSvg, new ToolStripSeparator(), miPrint, new ToolStripSeparator(),
-                Item("Гарах", Keys.Alt | Keys.X, Close) });
+                miExit });
             var edit = new ToolStripMenuItem("Засах");
             edit.DropDownItems.AddRange(new ToolStripItem[] { miUndo, miRedo, new ToolStripSeparator(), miCut, miCopy, miPaste,
                 new ToolStripSeparator(), miDelete });
@@ -246,6 +248,8 @@ namespace AfceSharp
             BarButton(bar, miCode, () => miCode.PerformClick());
             bar.Items.Add(new ToolStripSeparator());
             BarButton(bar, miRun, RunProgram);
+            bar.Items.Add(new ToolStripSeparator());
+            BarButton(bar, miExit, Close);
 
             Controls.Add(bar);
             Controls.Add(menu);
@@ -281,6 +285,19 @@ namespace AfceSharp
             {
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 g.FillPolygon(brush, new[] { new Point(7, 3), new Point(7, 29), new Point(28, 16) });
+            }
+            return bmp;
+        }
+
+        private static Image ExitIcon()
+        {
+            var bmp = new Bitmap(32, 32);
+            using (var g = Graphics.FromImage(bmp))
+            using (var pen = new Pen(Color.FromArgb(200, 40, 40), 5) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round })
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.DrawLine(pen, 7, 7, 25, 25);
+                g.DrawLine(pen, 25, 7, 7, 25);
             }
             return bmp;
         }
@@ -344,7 +361,7 @@ namespace AfceSharp
             finally { Cursor = Cursors.Default; }
             if (exit != 0)
             {
-                MessageBox.Show(this, errors, "Хөрвүүлэлтийн алдаа", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Хөрвүүлэхэд алдаа гарлаа.", "Хөрвүүлэлтийн алдаа", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe",
