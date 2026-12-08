@@ -1,7 +1,6 @@
 # Блок схем → код (C# WinForms)
 
 Qt/C++ программын C# хөрвүүлэлт.
-
 ## Ажиллуулах
 
 Visual Studio 2022 (".NET desktop development" workload): `AfceSharp.csproj`-г нээгээд **F5**.
